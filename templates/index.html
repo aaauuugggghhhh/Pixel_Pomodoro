@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Pomodoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PIXEL POMODORO</h1>
+        </header>
+
+        <div class="timer-section">
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="work">WORK</button>
+                <button class="mode-btn" data-mode="short">SHORT</button>
+                <button class="mode-btn" data-mode="long">LONG</button>
+            </div>
+            
+            <div class="timer-display">
+                <span id="timer">25:00</span>
+            </div>
+
+            <div class="timer-controls">
+                <button id="start-pause">START</button>
+                <button id="reset">RESET</button>
+                <button id="toggle-settings">SETTINGS</button>
+            </div>
+
+            <div id="settings-panel" class="settings-panel hidden">
+                <div class="setting-row">
+                    <label>WORK:</label>
+                    <input type="number" id="work-time" value="25">
+                </div>
+                <div class="setting-row">
+                    <label>SHORT:</label>
+                    <input type="number" id="short-time" value="5">
+                </div>
+                <div class="setting-row">
+                    <label>LONG:</label>
+                    <input type="number" id="long-time" value="15">
+                </div>
+                <button id="save-settings">SAVE</button>
+            </div>
+
+        </div>
+
+        <div class="main-content">
+            <div class="quest-log">
+                <h2>QUEST LOG</h2>
+                <div class="task-input">
+                    <input type="text" id="task-input" placeholder="New Quest...">
+                    <button id="add-task">ADD</button>
+                </div>
+                <ul id="task-list"></ul>
+            </div>
+
+            <div class="stats-panel">
+                <h2>STATS</h2>
+                <div class="stat-item">
+                    <span>POMS:</span> <span id="stat-poms">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>TIME:</span> <span id="stat-time">0</span>m
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+        <div class="modal-box">
+            <h2 id="delete-modal-title">DELETE QUEST?</h2>
+            <p>This quest will vanish from your log.</p>
+            <div class="modal-actions">
+                <button id="confirm-delete">DELETE</button>
+                <button id="cancel-delete">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/timer.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
